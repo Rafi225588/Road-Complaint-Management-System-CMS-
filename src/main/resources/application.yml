@@ -1,3 +1,20 @@
 spring:
   profiles:
     active: local
+
+  config:
+    import: "optional:classpath:secrets.yml,optional:file:./secrets.yml"
+
+  jpa:
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        hbm2ddl:
+          schema_filter_provider: com.example.road_complaint_cms.config.CmsSchemaFilterProvider
+
+app:
+  api:
+    time-zone: ""
+  crm:
+    storage-location: ${CRM_STORAGE_LOCATION:}

@@ -1,14 +1,16 @@
-
 package com.example.road_complaint_cms.entity;
 
+import com.example.road_complaint_cms.util.AppClock;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.DynamicUpdate;
 
 import java.time.LocalDateTime;
 
 @Entity
+@DynamicUpdate
 @Table(
         name = "complaints",
         indexes = {
@@ -24,8 +26,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Complaint {
-
+public class  Complaint {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -33,9 +34,8 @@ public class Complaint {
     @Column(name = "tracking_number", nullable = false, unique = true, length = 50)
     private String trackingNumber;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
-    private User user;
+    @Column(name = "user_id", insertable = false, updatable = false)
+    private Long userId;
 
     @Column(name = "phone_number", length = 20)
     private String phoneNumber;
@@ -72,15 +72,17 @@ public class Complaint {
     @JoinColumn(name = "status_id")
     private ComplaintStatus status;
 
+    @OneToOne(mappedBy = "complaint", fetch = FetchType.LAZY)
+    private ComplaintAssignment assignment;
+
     @Column(name = "submitted_at")
     private LocalDateTime submittedAt;
 
     @Column(name = "resolved_at")
     private LocalDateTime resolvedAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "created_by")
-    private User createdBy;
+    @Column(name = "created_by", insertable = false, updatable = false)
+    private Long createdById;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
@@ -94,13 +96,12 @@ public class Complaint {
     @Column(name = "deleted_at")
     private LocalDateTime deletedAt;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "deleted_by")
-    private User deletedBy;
+    @Column(name = "deleted_by", insertable = false, updatable = false)
+    private Long deletedById;
 
     @PrePersist
     protected void onCreate() {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = AppClock.nowUtc();
 
         if (submittedAt == null) {
             submittedAt = now;
@@ -115,6 +116,6 @@ public class Complaint {
 
     @PreUpdate
     protected void onUpdate() {
-        updatedAt = LocalDateTime.now();
+        updatedAt = AppClock.nowUtc();
     }
 }

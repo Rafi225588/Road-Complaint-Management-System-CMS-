@@ -1,17 +1,27 @@
-
 package com.example.road_complaint_cms.iservice;
 
+import com.example.road_complaint_cms.dto.request.ComplaintFilterRequest;
 import com.example.road_complaint_cms.dto.response.ComplaintResponse;
-import java.util.List;
+import com.example.road_complaint_cms.dto.response.ComplaintSummaryResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface IComplaintService {
+    ComplaintResponse getComplaintById(Long id, Long systemUserId);
 
-    ComplaintResponse getComplaintById(Long id);
+    void checkReadAccess(Long complaintId, Long systemUserId);
 
-    List<ComplaintResponse> getAllComplaints();
+    Page<ComplaintResponse> getAllComplaints(Long systemUserId, Pageable pageable);
 
-    ComplaintResponse getComplaintByTrackingNumber(String trackingNumber);
+    ComplaintResponse getComplaintByTrackingNumber(String trackingNumber, Long systemUserId);
+
+    Page<ComplaintResponse> searchComplaints(
+            ComplaintFilterRequest filter,
+            Long systemUserId,
+            Pageable pageable
+    );
+
+    ComplaintSummaryResponse getComplaintSummary(Long systemUserId);
 
     void deleteComplaint(Long id);
-
 }

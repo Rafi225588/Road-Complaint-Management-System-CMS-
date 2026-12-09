@@ -17,9 +17,14 @@ public class ComplaintResponse {
     private Long userId;
     private String phoneNumber;
 
-    private Integer divisionId;
-    private Integer districtId;
-    private Integer upazilaId;
+    private Long divisionId;
+    private String divisionName;
+
+    private Long districtId;
+    private String districtName;
+
+    private Long upazilaId;
+    private String upazilaName;
 
     private String roadName;
     private String roadLocation;
@@ -27,7 +32,12 @@ public class ComplaintResponse {
     private String description;
 
     private Long problemTypeId;
+    private String problemTypeName;
+
     private Long statusId;
+    private String statusCode;
+    private String statusName;
+    private String assignmentStatus;
 
     private LocalDateTime submittedAt;
     private LocalDateTime resolvedAt;

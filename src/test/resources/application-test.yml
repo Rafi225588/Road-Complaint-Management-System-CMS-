@@ -1,0 +1,38 @@
+# Used only by the tests (@ActiveProfiles("test")): an in-memory H2 database instead of MySQL,
+# so the tests run on any PC and never touch road_complaint_crm.
+spring:
+  datasource:
+    url: jdbc:h2:mem:cms_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+
+  mail:
+    host: localhost
+    port: 2525
+    username: "test@example.com"
+    password: "test"
+
+jwt:
+  secret: "dGVzdC1zZWNyZXQtZm9yLXVuaXQtdGVzdHMtb25seS0xMjM0NTY3ODk="
+  expiration-ms: 86400000
+
+admin:
+  initial:
+    full-name: "Test Admin"
+    email: "admin@example.com"
+    phone-number: "01700000000"
+    password: "Test@12345"
+
+app:
+  data-initializer:
+    enabled: false
+  scheduling:
+    enabled: false
+  frontend:
+    base-url: "http://localhost:4200"
