@@ -9,13 +9,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
 @Entity
-@Table(
-        name = "password_reset_otps",
-        indexes = {
-                @Index(name = "idx_password_reset_otps_user", columnList = "user_id"),
-                @Index(name = "idx_password_reset_otps_expires_at", columnList = "expires_at")
-        }
-)
+@Table(name = "password_reset_otps")
 @Getter
 @Setter
 @NoArgsConstructor

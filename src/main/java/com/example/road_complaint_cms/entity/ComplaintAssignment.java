@@ -20,16 +20,6 @@ import java.time.LocalDateTime;
                         name = "uk_complaint_assignments_complaint",
                         columnNames = "complaint_id"
                 )
-        },
-        indexes = {
-                @Index(
-                        name = "idx_complaint_assignments_assigned_to",
-                        columnList = "assigned_to"
-                ),
-                @Index(
-                        name = "idx_complaint_assignments_status",
-                        columnList = "status"
-                )
         }
 )
 @Getter

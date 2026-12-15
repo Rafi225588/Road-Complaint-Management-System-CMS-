@@ -10,8 +10,6 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
-        hbm2ddl:
-          schema_filter_provider: com.example.road_complaint_cms.config.CmsSchemaFilterProvider
 
 app:
   api:

@@ -13,23 +13,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(
-        name = "complaint_assignment_history",
-        indexes = {
-                @Index(
-                        name = "idx_assignment_history_assignment",
-                        columnList = "complaint_assignment_id"
-                ),
-                @Index(
-                        name = "idx_assignment_history_action_time",
-                        columnList = "action_at"
-                ),
-                @Index(
-                        name = "idx_assignment_history_performed_by",
-                        columnList = "performed_by"
-                )
-        }
-)
+@Table(name = "complaint_assignment_history")
 @Getter
 @Setter
 @NoArgsConstructor

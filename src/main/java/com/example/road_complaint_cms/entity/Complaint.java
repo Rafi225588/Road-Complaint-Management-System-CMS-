@@ -11,18 +11,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @DynamicUpdate
-@Table(
-        name = "complaints",
-        indexes = {
-                @Index(name = "idx_complaints_user", columnList = "user_id"),
-                @Index(name = "idx_complaints_status", columnList = "status_id"),
-                @Index(
-                        name = "idx_complaints_location",
-                        columnList = "division_id,district_id,upazila_id"
-                ),
-                @Index(name = "idx_complaints_deleted", columnList = "is_deleted")
-        }
-)
+@Table(name = "complaints")
 @Getter
 @Setter
 @NoArgsConstructor

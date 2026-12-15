@@ -12,10 +12,6 @@ import java.time.LocalDateTime;
 @Entity
 @Table(
         name = "admin_invitations",
-        indexes = {
-                @Index(name = "idx_admin_invitations_email", columnList = "email"),
-                @Index(name = "idx_admin_invitations_expires_at", columnList = "expires_at")
-        },
         uniqueConstraints = {
                 @UniqueConstraint(
                         name = "uk_admin_invitations_token_hash",

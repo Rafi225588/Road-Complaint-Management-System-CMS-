@@ -11,13 +11,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
 @Entity
-@Table(
-        name = "users",
-        indexes = {
-                @Index(name = "idx_users_role", columnList = "role_id"),
-                @Index(name = "idx_users_status", columnList = "is_active,is_deleted")
-        }
-)
+@Table(name = "users")
 @SQLRestriction("is_system_user = true")
 @Getter
 @Setter

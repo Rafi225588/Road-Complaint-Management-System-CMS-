@@ -11,23 +11,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(
-        name = "complaint_status_histories",
-        indexes = {
-                @Index(
-                        name = "idx_complaint_status_history_complaint",
-                        columnList = "complaint_id"
-                ),
-                @Index(
-                        name = "idx_complaint_status_history_changed_at",
-                        columnList = "changed_at"
-                ),
-                @Index(
-                        name = "idx_complaint_status_history_changed_by",
-                        columnList = "changed_by"
-                )
-        }
-)
+@Table(name = "complaint_status_histories")
 @Getter
 @Setter
 @NoArgsConstructor

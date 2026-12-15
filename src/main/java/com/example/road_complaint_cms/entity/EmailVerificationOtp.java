@@ -9,19 +9,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
 @Entity
-@Table(
-        name = "email_verification_otps",
-        indexes = {
-                @Index(
-                        name = "idx_email_verification_user",
-                        columnList = "user_id"
-                ),
-                @Index(
-                        name = "idx_email_verification_expires",
-                        columnList = "expires_at"
-                )
-        }
-)
+@Table(name = "email_verification_otps")
 @Getter
 @Setter
 @NoArgsConstructor
