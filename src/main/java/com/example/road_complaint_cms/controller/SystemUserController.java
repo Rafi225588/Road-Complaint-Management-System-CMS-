@@ -5,6 +5,7 @@ import com.example.road_complaint_cms.dto.request.ChangePasswordRequest;
 import com.example.road_complaint_cms.dto.request.RequestEmailChangeRequest;
 import com.example.road_complaint_cms.dto.request.UpdateMyProfileRequest;
 import com.example.road_complaint_cms.dto.request.VerifyEmailOtpRequest;
+import com.example.road_complaint_cms.dto.response.PageResponse;
 import com.example.road_complaint_cms.dto.response.SystemUserResponse;
 import com.example.road_complaint_cms.enums.OfficerType;
 import com.example.road_complaint_cms.iservice.IEmailVerificationService;
@@ -16,7 +17,6 @@ import jakarta.validation.constraints.Positive;
 
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -35,7 +35,7 @@ public class SystemUserController {
     private final IEmailVerificationService emailVerificationService;
 
     @GetMapping("/officers")
-    public ResponseEntity<Page<SystemUserResponse>> getAllOfficers(
+    public ResponseEntity<PageResponse<SystemUserResponse>> getAllOfficers(
             @RequestParam(required = false) Long districtId,
             @RequestParam(required = false) OfficerType officerType,
             @RequestParam(required = false) Boolean active,
@@ -47,12 +47,14 @@ public class SystemUserController {
             @AuthenticationPrincipal AuthenticatedUser authenticatedUser
     ) {
         return ResponseEntity.ok(
-                systemUserService.getAllOfficers(
-                        districtId,
-                        officerType,
-                        active,
-                        pageable,
-                        authenticatedUser
+                PageResponse.from(
+                    systemUserService.getAllOfficers(
+                            districtId,
+                            officerType,
+                            active,
+                            pageable,
+                            authenticatedUser
+                    )
                 )
         );
     }

@@ -2,6 +2,7 @@
 package com.example.road_complaint_cms.controller;
 
 import com.example.road_complaint_cms.dto.request.ComplaintFilterRequest;
+import com.example.road_complaint_cms.dto.response.PageResponse;
 import com.example.road_complaint_cms.dto.response.ComplaintResponse;
 import com.example.road_complaint_cms.dto.response.ComplaintSummaryResponse;
 import com.example.road_complaint_cms.iservice.IComplaintService;
@@ -10,7 +11,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -47,7 +47,7 @@ public class ComplaintController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<ComplaintResponse>> getAllComplaints(
+    public ResponseEntity<PageResponse<ComplaintResponse>> getAllComplaints(
             @AuthenticationPrincipal AuthenticatedUser authenticatedUser,
             @PageableDefault(
                     size = 10,
@@ -56,7 +56,9 @@ public class ComplaintController {
             ) Pageable pageable
     ) {
         return ResponseEntity.ok(
-                complaintService.getAllComplaints(authenticatedUser.getId(), pageable)
+                PageResponse.from(
+                    complaintService.getAllComplaints(authenticatedUser.getId(), pageable)
+                )
         );
     }
 
@@ -74,7 +76,7 @@ public class ComplaintController {
     }
 
     @PostMapping("/search")
-    public ResponseEntity<Page<ComplaintResponse>> searchComplaints(
+    public ResponseEntity<PageResponse<ComplaintResponse>> searchComplaints(
             @Valid @RequestBody ComplaintFilterRequest filter,
             @AuthenticationPrincipal AuthenticatedUser authenticatedUser,
             @PageableDefault(
@@ -84,10 +86,12 @@ public class ComplaintController {
             ) Pageable pageable
     ) {
         return ResponseEntity.ok(
-                complaintService.searchComplaints(
-                        filter,
-                        authenticatedUser.getId(),
-                        pageable
+                PageResponse.from(
+                    complaintService.searchComplaints(
+                            filter,
+                            authenticatedUser.getId(),
+                            pageable
+                    )
                 )
         );
     }
