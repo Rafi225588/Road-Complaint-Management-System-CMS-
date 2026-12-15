@@ -1,6 +1,7 @@
 
 package com.example.road_complaint_cms.service;
 
+import com.example.road_complaint_cms.constants.RoleNames;
 import com.example.road_complaint_cms.dto.request.SystemRoleRequest;
 import com.example.road_complaint_cms.dto.response.SystemRoleResponse;
 import com.example.road_complaint_cms.entity.Role;
@@ -16,11 +17,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class SystemRoleServiceImpl implements ISystemRoleService {
+
+    private static final Set<String> BUILT_IN_ROLES = Set.of(RoleNames.ADMIN, RoleNames.OFFICER);
 
     private final SystemRoleRepository systemRoleRepository;
 
@@ -29,7 +33,7 @@ public class SystemRoleServiceImpl implements ISystemRoleService {
     public SystemRoleResponse createRole(SystemRoleRequest request) {
         String roleName = normalizeRoleName(request.getRoleName());
 
-        if (systemRoleRepository.existsByNameIgnoreCase(roleName)) {
+        if (systemRoleRepository.isRoleNameTaken(roleName)) {
             throw new ConflictException(
                     "Role already exists: " + roleName
             );
@@ -79,10 +83,11 @@ public class SystemRoleServiceImpl implements ISystemRoleService {
             SystemRoleRequest request
     ) {
         Role role = findRoleById(id);
+        requireEditable(role);
         String roleName = normalizeRoleName(request.getRoleName());
 
         if (!role.getName().equalsIgnoreCase(roleName)
-                && systemRoleRepository.existsByNameIgnoreCase(roleName)) {
+                && systemRoleRepository.isRoleNameTaken(roleName)) {
             throw new ConflictException(
                     "Role already exists: " + roleName
             );
@@ -98,6 +103,7 @@ public class SystemRoleServiceImpl implements ISystemRoleService {
     @Transactional
     public SystemRoleResponse updateRoleStatus(Long id, boolean active) {
         Role role = findRoleById(id);
+        requireEditable(role);
         role.setActive(active);
 
         return mapToResponse(systemRoleRepository.save(role));
@@ -108,6 +114,15 @@ public class SystemRoleServiceImpl implements ISystemRoleService {
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Role not found with id: " + id
                 ));
+    }
+
+    // ADMIN and OFFICER are used by the CMS security rules and are reset by the CRM on every start
+    private void requireEditable(Role role) {
+        if (BUILT_IN_ROLES.contains(role.getName().toUpperCase())) {
+            throw new ConflictException(
+                    "Built-in role " + role.getName() + " cannot be changed"
+            );
+        }
     }
 
     private String normalizeRoleName(String roleName) {
