@@ -31,6 +31,6 @@ admin:
 
 app:
   frontend:
-    base-url: "http://localhost:4200"
+    base-url: "http://localhost:4300"
   crm:
-    storage-location: ${CRM_STORAGE_LOCATION:C:/Users/xyz/Downloads/withoutchangepkfkbackend_crm/road-complaint-crm/storage}
+    storage-location: ${CRM_STORAGE_LOCATION:C:/RCMS-Storage}
