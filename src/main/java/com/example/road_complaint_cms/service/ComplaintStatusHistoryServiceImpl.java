@@ -44,7 +44,11 @@ public class ComplaintStatusHistoryServiceImpl implements IComplaintStatusHistor
                         : null
         );
         response.setNewStatus(history.getNewStatus().getName());
-        response.setChangedBy(history.getChangedBy().getFullName());
+        response.setChangedBy(
+                history.getChangedByActor() != null
+                        ? history.getChangedByActor().getFullName()
+                        : null
+        );
         response.setRemarks(history.getRemarks());
         response.setChangedAt(history.getChangedAt());
 

@@ -13,7 +13,7 @@ import java.util.List;
 public interface ComplaintStatusHistoryRepository
         extends JpaRepository<ComplaintStatusHistory, Long> {
 
-    @EntityGraph(attributePaths = {"previousStatus", "newStatus", "changedBy"})
+    @EntityGraph(attributePaths = {"previousStatus", "newStatus", "changedByActor"})
     List<ComplaintStatusHistory>
     findAllByComplaint_IdOrderByChangedAtAsc(Long complaintId);
 }

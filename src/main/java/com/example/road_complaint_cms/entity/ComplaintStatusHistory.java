@@ -37,6 +37,11 @@ public class ComplaintStatusHistory {
     @JoinColumn(name = "changed_by", nullable = false)
     private User changedBy;
 
+    // Read-only twin of changedBy that also loads citizens (the CRM writes their id here on reopen)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "changed_by", insertable = false, updatable = false)
+    private UserSummary changedByActor;
+
     @Column(name = "remarks", columnDefinition = "TEXT")
     private String remarks;
 
